@@ -10,7 +10,7 @@ Claude and AI-assisted development tools supported script development, SQL queri
 
 ## Validation
 
-Every analytical output and workflow was verified against the source data using automated tests (`pytest`), independent pure-pandas recomputation, raw-to-clean row reconciliation, SQL answer cross-checks, read-only database guardrails and regression testing. AI-generated code and suggestions were treated as provisional until backed by reproducible evidence. Detailed technical findings, test results and evaluation logs are retained separately in `docs/FINAL_QA.md` and `outputs/ai_evaluation.json`.
+Every analytical output and workflow was verified against the source data using automated tests (`pytest`), independent pure-pandas recomputation, raw-to-clean row reconciliation, SQL answer cross-checks, read-only database guardrails and regression testing. AI-generated code and suggestions were treated as provisional until backed by reproducible evidence. Full checks are reproducible via `scripts/build.py`, `pytest`, and `scripts/evaluate_ai.py`.
 
 ## AI Judgment: Error Identified and Corrected
 

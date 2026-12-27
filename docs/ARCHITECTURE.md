@@ -112,9 +112,6 @@ zippto-night-owl-analytics/
 ├── outputs/                      # Generated JSON/CSV audit, experiment, forecast, eval files
 └── docs/
     ├── ARCHITECTURE.md           # This document
-    ├── FINAL_QA.md               # Baseline audit, fixes, reconciliation, QA summary
-    ├── SUBMISSION_CHECKLIST.md   # M1–M7 & bonus traceability matrix + manual actions
-    ├── WALKTHROUGH.md            # Technical/business presentation & Q&A prep
     ├── NOTES.md                  # Working spec, verified counts, stage handoff
     ├── AI_USAGE_LOG.md           # Complete log of AI assistance, mistakes, fixes & evidence
     ├── ANSWERS.md                # Generated Q1–Q12 answers + SQL
@@ -420,7 +417,7 @@ copy .env.example .env   # add GEMINI_API_KEY (optional; works in fallback mode 
 # 3. Generate PDFs and sync README findings
 .\.venv\Scripts\python.exe scripts/report.py
 
-# 4. Run full test suite (104 tests)
+# 4. Run full test suite (112 tests)
 .\.venv\Scripts\python.exe -m pytest -q
 
 # 5. Run live Gemini 30-question evaluation (requires GEMINI_API_KEY)
@@ -432,7 +429,7 @@ copy .env.example .env   # add GEMINI_API_KEY (optional; works in fallback mode 
 
 **Streamlit Community Cloud deployment:**
 1. Push repository to GitHub (raw CSVs, `.duckdb`, `outputs/`, and `.env` stay gitignored).
-2. Deploy `app.py` with Python `3.11` (optionally add `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite` in Streamlit Secrets).
+2. Deploy `app.py` on Streamlit Community Cloud after selecting **Python `3.11`** in **Advanced settings** (optionally add `GEMINI_API_KEY` and `GEMINI_MODEL = "gemini-3.5-flash-lite"` in Secrets).
 3. On first visit, `src/ui.py::_build()` automatically runs `scripts/build.py`, downloads the dataset, builds `data/zippto.duckdb`, and caches everything cleanly.
 4. Before final submission, fill `links.repo` and `links.dashboard` in `config.yaml` and re-run `python scripts/report.py`.
 

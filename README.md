@@ -82,8 +82,7 @@ Sixteen weeks of operational quick-commerce data (**03 Aug – 22 Nov 2026**: 8 
 
 - [Full Analytical Report (PDF, 9 pages)](docs/report.pdf) · [CFO Decision Memo (PDF, 1 page)](docs/cfo_memo.pdf)
 - [12 Business Questions & SQL](docs/ANSWERS.md) · [Answer Table CSV](docs/answer_table.csv)
-- [Architecture & Feature Guide](docs/ARCHITECTURE.md) · [AI Usage & Validation](docs/AI_USAGE_LOG.md)
-- [Final QA Audit](docs/FINAL_QA.md) · [Submission Checklist](docs/SUBMISSION_CHECKLIST.md) · [Walkthrough Prep](docs/WALKTHROUGH.md)
+- [Architecture & Feature Guide](docs/ARCHITECTURE.md) · [AI Usage & Validation](docs/AI_USAGE_LOG.md) · [Project Notes](docs/NOTES.md)
 
 ## Run Locally
 
