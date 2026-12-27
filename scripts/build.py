@@ -1,7 +1,9 @@
 """Run the pipeline: python scripts/build.py"""
 import io
 import json
+import os
 import sys
+import threading
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -75,23 +77,37 @@ def main() -> None:
         "dim_hourly_cost": tables["cost_rider_by_hour"],
         "cost_params": warehouse.cost_params(),
     }
-    with duckdb.connect(str(ROOT / CFG["paths"]["db"])) as con:
-        warehouse.build(con, frames)
-        economics(con, out)
-        results, weekly = experiment.run(con)
-        (out / "experiment_results.json").write_text(json.dumps(results, indent=2))
-        weekly.to_csv(out / "experiment_weekly.csv", index=False)
-        people = customers.behaviour_table(con)
-        folder = out / "customer_analysis"
-        folder.mkdir(exist_ok=True)
-        customers.segments(people).to_csv(folder / "segments.csv", index=False)
-        customers.cohorts(con).to_csv(folder / "cohorts.csv", index=False)
-        (folder / "spillover.json").write_text(json.dumps({
-            "night_vs_other": customers.night_vs_other(people),
-            "randomised": customers.randomised_spillover(people)}, indent=2))
-        for name, frame in forecast.run(con).items():
-            frame.to_csv(out / f"{name}.csv", index=False)
-        print(answers.write(con, ROOT / "docs")[["id", "answer"]].to_string(index=False))
+    db_path = ROOT / CFG["paths"]["db"]
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_db = db_path.with_name(f"{db_path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp_wal = Path(f"{tmp_db}.wal")
+    for leftover in (tmp_db, tmp_wal):
+        leftover.unlink(missing_ok=True)
+    try:
+        # Build in an isolated temp file and swap atomically so concurrent read-only
+        # sessions never open the live database while a read-write connection is active.
+        with duckdb.connect(str(tmp_db)) as con:
+            warehouse.build(con, frames)
+            economics(con, out)
+            results, weekly = experiment.run(con)
+            (out / "experiment_results.json").write_text(json.dumps(results, indent=2))
+            weekly.to_csv(out / "experiment_weekly.csv", index=False)
+            people = customers.behaviour_table(con)
+            folder = out / "customer_analysis"
+            folder.mkdir(exist_ok=True)
+            customers.segments(people).to_csv(folder / "segments.csv", index=False)
+            customers.cohorts(con).to_csv(folder / "cohorts.csv", index=False)
+            (folder / "spillover.json").write_text(json.dumps({
+                "night_vs_other": customers.night_vs_other(people),
+                "randomised": customers.randomised_spillover(people)}, indent=2))
+            for name, frame in forecast.run(con).items():
+                frame.to_csv(out / f"{name}.csv", index=False)
+            print(answers.write(con, ROOT / "docs")[["id", "answer"]].to_string(index=False))
+            con.execute("CHECKPOINT")
+        os.replace(tmp_db, db_path)
+    finally:
+        for leftover in (tmp_db, tmp_wal):
+            leftover.unlink(missing_ok=True)
     print("Reconciliation:", report["reconciliation"])
 
 

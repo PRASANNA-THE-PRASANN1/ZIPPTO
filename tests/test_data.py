@@ -194,3 +194,20 @@ def test_download_extracts_nested_zip(tmp_path):
             z.writestr(f"zippto/{name}", name)
     fetch_raw(source.as_uri(), tmp_path / "raw")
     assert (tmp_path / "raw" / "orders.csv").read_text() == "orders.csv"
+
+
+def test_build_atomic_swap_allows_same_process_readonly(tmp_path, monkeypatch):
+    """After scripts/build.py writes via temp file + swap, same-process read-only open must succeed."""
+    import scripts.build as build_mod
+
+    monkeypatch.setitem(build_mod.CFG["paths"], "db", str(tmp_path / "zippto.duckdb"))
+    monkeypatch.setitem(build_mod.CFG["paths"], "outputs", str(tmp_path / "outputs"))
+    build_db = tmp_path / "zippto.duckdb"
+    if not (ROOT / CFG["paths"]["raw"] / "orders.csv").exists():
+        pytest.skip("raw data absent")
+    # Run atomic build end-to-end when raw data is present, then open read-only in the same process.
+    build_mod.main()
+    assert build_db.exists()
+    assert not list(tmp_path.glob("*.tmp*"))
+    with connect_readonly(str(build_db)) as con:
+        assert con.execute("SELECT count(*) FROM fact_orders").fetchone()[0] == 316_981
