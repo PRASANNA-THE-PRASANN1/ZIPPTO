@@ -1,0 +1,51 @@
+id,question,answer,unit,definition,sql,sql_file
+1,Delivered orders after cleaning (all 16 weeks),delivered_orders=316981,orders,"Delivered, deduplicated, non-test orders",SELECT count(*) AS delivered_orders FROM fact_orders;,sql/questions/q01.sql
+2,"Net GMV by city since launch, ranked","rank=1, city=Bengaluru, net_gmv_inr=32123771.74; rank=2, city=Mumbai, net_gmv_inr=29164027.49; rank=3, city=Gurugram, net_gmv_inr=17017372.66; rank=4, city=Hyderabad, net_gmv_inr=16815852.52",INR,"GMV minus refunds, refunds attributed to the parent order","SELECT rank() OVER (ORDER BY sum(gmv) - sum(refunds) DESC) AS rank, city,
+       round(sum(gmv) - sum(refunds), 2) AS net_gmv_inr
+FROM v_order_economics WHERE post_launch
+GROUP BY city ORDER BY rank;",sql/questions/q02.sql
+3,Share of orders since launch that are night orders,night_order_share_pct=16.89,%,Night = 00:00-04:00 IST,"SELECT round(100.0 * avg(is_night::INT), 2) AS night_order_share_pct
+FROM fact_orders WHERE post_launch;",sql/questions/q03.sql
+4,Average order value of night and day orders since launch,"period=night, aov_inr=475.08; period=day, aov_inr=575.3",INR,Mean GMV before discount,"SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(avg(gmv), 2) AS aov_inr
+FROM fact_orders WHERE post_launch GROUP BY ALL ORDER BY period DESC;",sql/questions/q04.sql
+5,On-time % for night and day orders since launch,"period=night, on_time_pct=80.31; period=day, on_time_pct=66.58",%,delivered_minutes <= promised_minutes,"SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period,
+       round(100.0 * avg((delivered_minutes <= promised_minutes)::INT), 2) AS on_time_pct
+FROM fact_orders WHERE post_launch GROUP BY ALL ORDER BY period DESC;",sql/questions/q05.sql
+6,"Contribution margin per order, night and day, since launch","period=night, cm_per_order_inr=-21.52; period=day, cm_per_order_inr=97.17",INR/order,Net revenue - rider - packaging - night store cost (all store-nights),"-- Store cost comes from the store-night ledger, so nights without orders are included.
+WITH variable AS (
+  SELECT is_night, count(*) AS orders, sum(net_revenue - rider_cost - packaging_cost) AS variable_cm
+  FROM v_order_economics WHERE post_launch GROUP BY is_night
+),
+store AS (SELECT sum(fixed_cost) AS night_cost FROM fact_store_night)
+SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period,
+       round((variable_cm - CASE WHEN is_night THEN night_cost ELSE 0 END) / orders, 2) AS cm_per_order_inr
+FROM variable CROSS JOIN store ORDER BY period DESC;",sql/questions/q06.sql
+7,City with the most negative contribution margin per night order,"city=Hyderabad, night_cm_per_order_inr=-52.14",INR/order,"As Q6, by city","WITH variable AS (
+  SELECT city, count(*) AS orders, sum(net_revenue - rider_cost - packaging_cost) AS variable_cm
+  FROM v_order_economics WHERE post_launch AND is_night GROUP BY city
+),
+store AS (SELECT city, sum(fixed_cost) AS night_cost FROM fact_store_night GROUP BY city)
+SELECT city, round((variable_cm - night_cost) / orders, 2) AS night_cm_per_order_inr
+FROM variable JOIN store USING (city) ORDER BY night_cm_per_order_inr LIMIT 1;",sql/questions/q07.sql
+8,Night repeat rate,night_repeat_rate_pct=85.72,%,Night customers since launch with 2 or more night orders,"WITH per_customer AS (
+  SELECT customer_id, count(*) AS n FROM fact_orders WHERE post_launch AND is_night GROUP BY customer_id
+)
+SELECT round(100.0 * avg((n >= 2)::INT), 2) AS night_repeat_rate_pct FROM per_customer;",sql/questions/q08.sql
+9,Refund rate for night and day orders since launch,"period=night, refund_rate_pct=2.72; period=day, refund_rate_pct=1.81",%,Refunded GMV / delivered GMV,"SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period,
+       round(100.0 * sum(refunds) / sum(gmv), 2) AS refund_rate_pct
+FROM v_order_economics WHERE post_launch GROUP BY ALL ORDER BY period DESC;",sql/questions/q09.sql
+10,Duplicate order rows removed,duplicate_rows_removed=3702,rows,Exact copies plus app/legacy_pos double logging,"-- One order_id per real order: covers exact copies and app/legacy_pos double logging.
+SELECT count(*) - count(DISTINCT order_id) AS duplicate_rows_removed FROM raw_orders;",sql/questions/q10.sql
+11,Raw rows with UTC timestamps,utc_rows=102224,rows,"created_at ending in Z, before cleaning",SELECT count(*) AS utc_rows FROM raw_orders WHERE created_at LIKE '%Z';,sql/questions/q11.sql
+12,"Night orders per assigned user by group, and lift","experiment_group=free_delivery, assigned_users=21098, night_orders_per_user=0.7467, lift_pct=14.85; experiment_group=control, assigned_users=20902, night_orders_per_user=0.6501, lift_pct=14.85",orders/user; %,"All assigned customers, since launch","-- Intention-to-treat: every assigned customer is in the denominator.
+WITH night AS (
+  SELECT customer_id, count(*) AS n FROM fact_orders WHERE post_launch AND is_night GROUP BY customer_id
+),
+grp AS (
+  SELECT experiment_group, count(*) AS assigned_users, sum(coalesce(n, 0)) / count(*) AS per_user
+  FROM dim_experiment LEFT JOIN night USING (customer_id) GROUP BY experiment_group
+)
+SELECT experiment_group, assigned_users, round(per_user, 4) AS night_orders_per_user,
+       round(100.0 * (max(per_user) FILTER (WHERE experiment_group = 'free_delivery') OVER ()
+             / max(per_user) FILTER (WHERE experiment_group = 'control') OVER () - 1), 2) AS lift_pct
+FROM grp ORDER BY experiment_group DESC;",sql/questions/q12.sql

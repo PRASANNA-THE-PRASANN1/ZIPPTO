@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 56" width="264" height="56" role="img" aria-label="Zippto Insights">
+  <defs>
+    <linearGradient id="ziBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#118660"/>
+      <stop offset="55%" stop-color="#0B6B4D"/>
+      <stop offset="100%" stop-color="#074733"/>
+    </linearGradient>
+    <linearGradient id="ziSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="ziBolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3F2EC"/>
+    </linearGradient>
+    <filter id="ziShadow" x="-14%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#063B2A" flood-opacity="0.24"/>
+    </filter>
+    <filter id="ziGlyphShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.9" flood-color="#04291D" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Realistic rounded app icon mark -->
+  <g filter="url(#ziShadow)">
+    <rect x="3" y="4" width="46" height="46" rx="12.5" fill="url(#ziBg)"/>
+    <rect x="3" y="4" width="46" height="46" rx="12.5" fill="url(#ziSheen)"/>
+    <rect x="3.75" y="4.75" width="44.5" height="44.5" rx="11.75" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+
+  <!-- Subtle analytics bars + crisp lightning bolt -->
+  <g opacity="0.24" fill="#FFFFFF">
+    <rect x="11" y="33" width="4" height="9" rx="1.2"/>
+    <rect x="37" y="21" width="4" height="21" rx="1.2"/>
+    <rect x="30.5" y="27" width="4" height="15" rx="1.2"/>
+  </g>
+  <g filter="url(#ziGlyphShadow)">
+    <path d="M27.6 13L15.4 29.2H24.2L21.5 41L33.8 24.6H25L27.6 13Z" fill="url(#ziBolt)" stroke="#FFFFFF" stroke-width="0.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bold, clean wordmark (single text element for exact kerning on every font/OS) -->
+  <text x="61" y="36.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" letter-spacing="-0.03em"><tspan font-weight="800" fill="#0E1B16">Zippto</tspan><tspan font-weight="500" fill="#0B6B4D">&#160;Insights</tspan></text>
+</svg>

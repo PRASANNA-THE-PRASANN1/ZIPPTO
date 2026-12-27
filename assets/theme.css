@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #F6F8F5;
+  --bg-elevated: #FFFFFF;
+  --bg-translucent: rgba(246, 248, 245, 0.92);
+  --panel: #EFF3F0;
+  --grid: #E4EAE6;
+  --border: #DCE3DE;
+  --border-soft: #E9EEEA;
+  --text-primary: #0E1B16;
+  --text-secondary: #3A4A43;
+  --text-muted: #6B7A73;
+  --text-faint: #5E6B65;
+  --accent: #0B6B4D;
+  --accent-strong: #08523A;
+  --accent-soft: rgba(11, 107, 77, 0.11);
+  --accent-faint: rgba(11, 107, 77, 0.055);
+  --accent-line: rgba(11, 107, 77, 0.30);
+  --ref: #1D4ED8;
+  --day: #C27803;
+  --day-soft: rgba(194, 120, 3, 0.10);
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+  --shadow-card: 0 1px 2px rgba(14, 27, 22, 0.04);
+  --shadow-lift: 0 1px 2px rgba(14, 27, 22, 0.06), 0 10px 26px -18px rgba(14, 27, 22, 0.20);
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-app: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Global canvas */
+html,
+body,
+.stApp,
+[data-testid="stAppViewContainer"] {
+  font-family: var(--font-app) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint ledger grid behind the top hero area only */
+[data-testid="stMain"] {
+  position: relative;
+  background-color: var(--bg) !important;
+}
+
+[data-testid="stMain"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 94%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 94%);
+}
+
+/* Clean compact translucent top header bar */
+header[data-testid="stHeader"] {
+  background: var(--bg-translucent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+  height: 2.85rem !important;
+}
+
+[data-testid="stToolbar"] {
+  right: 0.75rem;
+}
+
+/* Spacious main content container */
+.main .block-container,
+[data-testid="stMainBlockContainer"] {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px !important;
+  padding-top: 4.15rem !important;
+  padding-bottom: 3.5rem !important;
+  padding-left: 2.4rem !important;
+  padding-right: 2.4rem !important;
+}
+
+/* Comfortable breathing room between stacked sections */
+[data-testid="stMainBlockContainer"]>div>[data-testid="stVerticalBlock"] {
+  gap: 1.05rem !important;
+}
+
+/* Editorial typography with generous line-height (prevents touching/clipping) */
+h1 {
+  font-family: var(--font-display) !important;
+  font-size: 1.95rem !important;
+  font-weight: 600 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.028em !important;
+  color: var(--text-primary) !important;
+  margin: 0.1rem 0 0.3rem 0 !important;
+  padding: 0.12rem 0 !important;
+}
+
+h2 {
+  font-family: var(--font-display) !important;
+  font-size: 1.22rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+  margin: 0.5rem 0 0.25rem 0 !important;
+  padding: 0 !important;
+}
+
+h3 {
+  font-family: var(--font-display) !important;
+  font-size: 1.02rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--text-primary) !important;
+  margin: 0 0 0.3rem 0 !important;
+  padding: 0 !important;
+}
+
+/* Hide Streamlit heading anchor link icons */
+[data-testid="stHeaderActionElements"] {
+  display: none !important;
+}
+
+code,
+pre,
+[data-testid="stCodeBlock"],
+[data-testid="stCodeBlock"] code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.79rem !important;
+}
+
+[data-testid="stCaptionContainer"] {
+  color: var(--text-muted) !important;
+  font-size: 0.81rem !important;
+  line-height: 1.52 !important;
+}
+
+/* Sidebar — clean light navigation rail */
+section[data-testid="stSidebar"] {
+  background-color: var(--bg-elevated) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+section[data-testid="stSidebar"]>div:first-child {
+  padding-top: 0 !important;
+}
+
+/* Official top sidebar logo header (renders ABOVE stSidebarNav) */
+[data-testid="stSidebarHeader"] {
+  padding: 1.05rem 0.85rem 0.95rem 1.05rem !important;
+  min-height: 5.15rem !important;
+  height: auto !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  margin-bottom: 0.45rem !important;
+  align-items: center !important;
+}
+
+[data-testid="stSidebarHeader"] [data-testid="stLogo"],
+[data-testid="stSidebarHeader"] img {
+  height: 3.15rem !important;
+  max-height: 3.15rem !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+[data-testid="stSidebarContent"] {
+  padding-bottom: 1.75rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stNavSectionHeader"] {
+  font-family: var(--font-mono) !important;
+  font-size: 0.64rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-top: 1rem !important;
+  padding: 0 0.75rem 0.25rem 0.75rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+  border-radius: 7px !important;
+  margin: 2px 0.45rem !important;
+  padding: 0.38rem 0.7rem !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  border-left: 2px solid transparent !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+  background-color: var(--panel) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  border-left: 2px solid var(--accent) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] span {
+  color: var(--accent) !important;
+}
+
+/* Brand block in sidebar */
+.zi-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.75rem 0.9rem 0.75rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.zi-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(11, 107, 77, 0.25);
+}
+
+.zi-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.zi-brand-name span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.zi-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Header stack — generous vertical rhythm, zero crowding */
+.zi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0.3rem 0 0.4rem 0;
+}
+
+.zi-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-faint);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.zi-subtitle {
+  font-family: var(--font-app);
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.58;
+  margin: 0.25rem 0 0.75rem 0;
+  max-width: 52rem;
+}
+
+.zi-topbar-rule {
+  height: 1px;
+  background: var(--border);
+  margin: 0.9rem 0 0.55rem 0;
+}
+
+/* Single crisp white KPI card (always used with st.metric(..., border=False)) */
+[data-testid="stMetric"] {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 1rem 1.12rem !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: visible !important;
+  min-width: 0 !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-testid="stMetric"]:hover {
+  border-color: var(--accent-line) !important;
+  box-shadow: var(--shadow-lift) !important;
+}
+
+[data-testid="stMetricLabel"] {
+  font-family: var(--font-mono) !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 0.25rem !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+
+[data-testid="stMetricLabel"] p {
+  font-family: var(--font-mono) !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  margin: 0 !important;
+}
+
+[data-testid="stMetricValue"] {
+  font-family: var(--font-app) !important;
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.28 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+
+[data-testid="stMetricDelta"] {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-top: 0.28rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Nested mini-metrics inside bordered panel cards — clean subtle surface, no clipping */
+[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMetric"] {
+  background-color: var(--bg) !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: none !important;
+  padding: 0.82rem 0.95rem !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMetricValue"] {
+  font-size: 1.22rem !important;
+}
+
+/* Elevated panel cards — keep Streamlit's single clean inner padding */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-card) !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Comfortable spacing inside panel cards */
+div[data-testid="stVerticalBlockBorderWrapper"]>div>[data-testid="stVerticalBlock"] {
+  gap: 0.65rem !important;
+}
+
+/* Native segmented control pill styling */
+[data-testid="stSegmentedControl"] button {
+  font-family: var(--font-app) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+}
+
+/* Multiselect chips — emerald instead of Streamlit default red */
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-strong) !important;
+  border: 1px solid var(--accent-line) !important;
+  border-radius: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+}
+
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] svg {
+  fill: var(--accent) !important;
+}
+
+/* Buttons — flat hairline ledger buttons */
+.stButton>button,
+.stDownloadButton>button {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 7px !important;
+  font-family: var(--font-app) !important;
+  font-size: 0.81rem !important;
+  font-weight: 500 !important;
+  padding: 0.38rem 0.82rem !important;
+  box-shadow: 0 1px 2px rgba(14, 27, 22, 0.03) !important;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.stButton>button:hover,
+.stDownloadButton>button:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: var(--accent-faint) !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.65rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+  font-family: var(--font-app) !important;
+  font-size: 0.83rem !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  padding: 0.45rem 0.9rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+/* DataFrames — crisp spreadsheet grid */
+[data-testid="stDataFrame"] {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Expanders */
+details[data-testid="stExpander"] {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+
+details[data-testid="stExpander"] summary {
+  font-family: var(--font-mono) !important;
+  font-size: 0.78rem !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Pills & editorial boxes */
+.zi-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.25rem 0 0.35rem 0;
+}
+
+.zi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.zi-pill-brand {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.zi-pill-pos {
+  border-color: var(--accent-line);
+  background: var(--accent-faint);
+  color: var(--accent);
+}
+
+.zi-pill-neg {
+  border-color: rgba(185, 28, 28, 0.28);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.zi-pill-warn {
+  border-color: rgba(194, 120, 3, 0.30);
+  background: var(--day-soft);
+  color: #92400E;
+}
+
+.zi-decision-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.2rem 1.35rem;
+  box-shadow: var(--shadow-card);
+  margin: 0.2rem 0;
+}
+
+.zi-decision-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.zi-decision-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.zi-decision-headline {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.38;
+  margin-bottom: 0.8rem;
+}
+
+.zi-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.45rem;
+}
+
+.zi-evidence-item {
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.78rem 0.92rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.zi-evidence-item strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.zi-meta-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.72rem 0.84rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0.8rem 0.45rem 0 0.45rem;
+}
+
+.zi-meta-card strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.zi-note-banner {
+  background: var(--day-soft);
+  border: 1px solid rgba(194, 120, 3, 0.28);
+  border-left: 3px solid var(--day);
+  border-radius: 7px;
+  padding: 0.62rem 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #78350F;
+  margin: 0.25rem 0;
+}
+
+.zi-info-banner {
+  background: var(--accent-faint);
+  border: 1px solid var(--accent-line);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 0.62rem 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--accent-strong);
+  margin: 0.25rem 0;
+}
+
+.zi-divider-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin: 0.8rem 0 0.35rem 0;
+}
+
+.zi-kpi-foot {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0.15rem 0 0.35rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+
+  .main .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 1.35rem !important;
+    padding-right: 1.35rem !important;
+  }
+
+  .zi-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .main .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding-top: 3.6rem !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  h1 {
+    font-size: 1.55rem !important;
+  }
+
+  [data-testid="stMetricValue"] {
+    font-size: 1.28rem !important;
+  }
+}
