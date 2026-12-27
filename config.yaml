@@ -24,4 +24,4 @@ hour_bands:           # name: [start, end)
 data_url: https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip
 links:                # fill in, then rerun scripts/report.py
   repo: "https://github.com/PRASANNA-THE-PRASANN1/ZIPPTO"
-  dashboard: ""
+  dashboard: "https://zipptodelivery.streamlit.app/"

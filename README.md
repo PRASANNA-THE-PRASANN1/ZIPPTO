@@ -1,6 +1,7 @@
 # Zippto Insights — Night Owl Analytics
 
 [![Tests](https://github.com/PRASANNA-THE-PRASANN1/ZIPPTO/actions/workflows/tests.yml/badge.svg)](https://github.com/PRASANNA-THE-PRASANN1/ZIPPTO/actions/workflows/tests.yml)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-zipptodelivery.streamlit.app-0B6B4D)](https://zipptodelivery.streamlit.app/)
 
 **Can a 10-minute grocery app make midnight-to-4 AM delivery profitable, or does waiving the delivery fee just burn cash faster?**
 
